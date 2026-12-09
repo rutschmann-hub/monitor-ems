@@ -1,0 +1,26 @@
+#cloud-config
+# Vorlage fuer die Erstkonfiguration (cloud-init) auf der Boot-Partition.
+# Platzhalter in doppelten Unterstrichen werden von render-user-data.sh ersetzt.
+# Den Passwort-Hash NIE ins Repo schreiben.
+
+hostname: __HOSTNAME__
+manage_etc_hosts: true
+
+users:
+- name: __USER__
+  groups: users,adm,dialout,audio,netdev,video,plugdev,cdrom,games,input,render,sudo
+  shell: /bin/bash
+  lock_passwd: false
+  passwd: __PWHASH__
+  sudo: ALL=(ALL) NOPASSWD:ALL
+  ssh_authorized_keys:
+  - __SSHKEY__
+
+enable_ssh: true
+ssh_pwauth: false
+
+locale: de_DE.UTF-8
+timezone: Europe/Berlin
+keyboard:
+  model: pc105
+  layout: de

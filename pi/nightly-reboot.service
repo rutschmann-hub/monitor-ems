@@ -1,0 +1,6 @@
+[Unit]
+Description=Naechtlicher Neustart
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl reboot
